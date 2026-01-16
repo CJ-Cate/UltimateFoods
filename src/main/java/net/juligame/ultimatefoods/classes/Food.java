@@ -168,15 +168,14 @@ public class Food extends JConfig {
         }
         p.setHealth(finalHealth);
 
-        boolean wasOp = p.isOp();
         try {
-            p.setOp(true);
             for (String command : this.commands) {
-                p.performCommand(command.replace("%player%", p.getName()));
+                Bukkit.getServer().dispatchCommand(p, command.replace("%player%", p.getName()));
             }
-            p.setOp(wasOp);
+        } catch (CommandException e) {
+            p.sendMessage("§cAn error occurred via the command executor!");
         } catch (Exception e) {
-            p.sendMessage("§cAn error occurred while executing the command!");
+            p.sendMessage("§cAn unknown error occurred!");
         }
     }
 
